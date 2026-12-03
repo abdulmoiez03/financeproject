@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Financial Dashboard</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Business Financial Dashboard</h1>
+<p>Estimate your cost of capital, test an investment, and size your working capital. All amounts are in ₹; change the numbers and every result updates.</p></header>
+<nav role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="t1">1. Cost of capital</button>
+<button class="tab" role="tab" aria-selected="false" data-t="t2">2. Capital budgeting</button>
+<button class="tab" role="tab" aria-selected="false" data-t="t3">3. Working capital</button></nav>
+<main>
+<!-- TAB 1 -->
+<section id="t1" class="on">
+<div class="card"><h2>Step 1: Add your sources of money</h2>
+<p style="margin:0;color:var(--mu)">Add each source, classify it as equity, preference or debt, enter its amount and details.</p>
+<div id="rows"></div>
+<div class="bar"><button id="addRow">Add source</button><button class="ghost" id="ex1">Load example</button><button class="ghost" id="clr1">Clear</button></div></div>
+<div class="card"><h2>Step 2: Your cost of capital</h2><div id="out1"></div>
+<details><summary>Formulas used</summary>
+<p><b>Equity (dividend growth):</b> Ke = D₁ / [P₀(1 − f)] + g, with D₁ = D₀(1 + g). Retained earnings use the same formula with f = 0.</p>
+<p><b>Equity (CAPM):</b> Ke = Rf + β(Rm − Rf)</p>
+<p><b>Preference, irredeemable:</b> Kp = D / [P₀(1 − f)]</p>
+<p><b>Preference, redeemable:</b> Kp = [D + (F − NP)/n] / [(F + NP)/2], NP = P₀(1 − f)</p>
+<p><b>Bond or debenture:</b> Kd = [I + (F − NP)/n] / [(F + NP)/2] × (1 − t), I = coupon rate × F</p>
+<p><b>Term loan:</b> Kd = interest rate × (1 − t)</p>
+<p><b>WACC</b> = Σ (amount of source ÷ total capital) × cost of that source. Debt is cheaper after tax because interest is tax deductible; dividends are not.</p></details></div>
+</section>
+<!-- TAB 2 -->
+<section id="t2">
+<div class="card"><h2>Step 1: Describe the project</h2>
+<div class="grid" id="in2"></div>
+<div class="bar"><button class="ghost" id="useW">Use WACC from tab 1</button><button class="ghost" id="ex2">Load example</button></div>
+</div><div class="card"><h2>Step 2: Cash the project brings in each year</h2><div class="grid" id="cfs"></div></div>
+<div class="card"><h2>Step 3: Is the project worth it?</h2><div id="out2"></div>
+<details><summary>Formulas used</summary>
+<p><b>Payback</b> = years before recovery + unrecovered amount ÷ cash flow of the recovery year.</p>
+<p><b>Discounted payback:</b> same, using present values CF/(1 + r)ᵗ.</p>
+<p><b>ARR</b> = average annual accounting profit ÷ average investment. Profit = cash flow − straight-line depreciation (I₀ − salvage)/n; average investment = (I₀ + salvage)/2.</p>
+<p><b>NPV</b> = Σ CFₜ/(1 + r)ᵗ − I₀ (salvage added to the last year).</p>
+<p><b>IRR:</b> the rate at which NPV = 0, found by bisection.</p>
+<p><b>PI</b> = PV of inflows ÷ I₀.</p></details></div>
+</section>
+<!-- TAB 3 -->
+<section id="t3">
+<div class="card"><h2>Step 1: Yearly business figures</h2><div class="grid" id="in3a"></div>
+</div><div class="card"><h2>Step 2: Average amounts held</h2><div class="grid" id="in3b"></div>
+</div><div class="card"><h2>Step 3: Your target days</h2><div class="grid" id="in3c"></div>
+<div class="bar"><button class="ghost" id="ex3">Load example</button></div></div>
+<div class="card"><h2>Step 4: Your working capital cycle</h2><div id="out3"></div>
+<details><summary>Formulas used</summary>
+<p>Raw material days = average raw material stock ÷ annual raw material consumption × days in year</p>
+<p>WIP days = average WIP ÷ annual cost of production × days</p>
+<p>Finished goods days = average finished goods ÷ annual cost of sales × days</p>
+<p>Debtors days = average debtors ÷ annual credit sales × days</p>
+<p>Creditors days = average creditors ÷ annual credit purchases × days</p>
+<p>Operating cycle = RM + WIP + FG + debtors days. Cash cycle = operating cycle − creditors days.</p>
+<p>Working capital requirement = RM + WIP + FG + debtors + cash − creditors.</p></details></div>
+</section>
+</main>
+<script src="script.js"></script></body></html>
